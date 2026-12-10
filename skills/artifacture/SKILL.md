@@ -22,9 +22,11 @@ description: Guide for building and verifying Artifacture v2 slides (stock open-
    - Run `artifacture stills .` before singlefile builds (`pnpm run build:singlefile`).
 5. **Video (`templates/video`)**:
    - Drive every animated uniform and DOM overlay from `seconds` and `window.__seek(seconds)` (`Date.now()` and unseeded randomness are forbidden).
+   - For vertical 9:16 social reels, capture native mobile UI layouts with authentic device chrome (Dynamic Island safe zones, full-bleed media, compact bottom telemetry, minimal container nesting) instead of cramped desktop captures or decorative card wrappers; land product UI upgrades in the live UI source first or explicitly schedule back-propagation.
+   - For AI-generated title plates or end cards, generate strictly text-free raster plates and composite all brand names and captions as vector typography in code.
 6. **Mandatory verification gate before declaring done** (never declare HTML/SVG slides or UI work done from mental pixel math alone):
    - `artifacture check <dir-or-html-file>` — Dawn WGSL validation, semantic slide validation, standalone HTML/SVG hygiene (invalid SVG-nested tags, inline `<script>` syntax), and placeholder scan.
    - `artifacture review <url-or-html-file> --surface <slides|html-slides|explainer|video> [--viewport 1280x720] --all [--no-webgpu]` — real Chromium render, stage & SVG geometry audit (`overflow-x`, `clipped-y`, `viewport-clip`, `html-nav-overlap`, `svg-text-overlap`, `svg-box-overflow`, `svg-edge-clip`, `svg-undersized-text`), and visual inspection (`read_file` on captured PNGs).
-   - For video, verify `render:dawn` (`pixelmatch` rewind diff `=== 0` across `0 -> 1.5 -> 0`).
+   - For video, verify `render:dawn` (`pixelmatch` rewind diff `=== 0` across `0 -> 1.5 -> 0`) and scan consecutive decoded frames across transitions to catch premature clip blackouts under lingering overlays, opposite match-cut spin polarity, HUD orientation mismatches, and periodic-overlay Nyquist luminance strobes; audit on-screen tech credits and brand renames against actual runtime paths before delivery.
 7. **Playground vs Core boundary**:
    - Keep experimental visual treatments in `clayton-portfolio`; follow `docs/playground-blocks-contract.md`.
